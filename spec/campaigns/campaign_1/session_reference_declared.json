@@ -1,0 +1,48 @@
+{
+  "_comment": "auto-derived from a trusted golden device report (enroll.py)",
+  "platform": {
+    "_comment": "Platform attestation contract for the ZCU102 prototype: where the update-critical regions are, per gate. The verifier decodes each gate's attested configuration against these ranges, so they come from the platform's memory map and never from the report. firmware/tools/check_platform.py fails the build if the linked image disagrees.",
+    "platform": "zcu102-cv32e40s",
+    "cpu_gate": {
+      "protected": {
+        "journal": {
+          "base": "0x0000c000",
+          "size": 4096,
+          "symbol": "journal_region"
+        }
+      }
+    },
+    "io_gate": {
+      "protected": {
+        "active_slot": {
+          "base": "0xc0000000",
+          "size": 4096,
+          "macro": "SLOT_BASE"
+        }
+      }
+    }
+  },
+  "expected_device_id": "urn:pulsarv:dev:0001",
+  "issued_nonce": "c13d21bab9ab7019f990468a0c23d021",
+  "trusted_bootloader_hashes": [
+    "57d59f5c378cbc87881e13c426352747715c9f6830a3acf06499e5b8b022b26d"
+  ],
+  "trusted_attestation_code_hashes": [
+    "1512ed168d255b960539f9ad044b666c919a1387e6536504ce0d864772d7c1e8"
+  ],
+  "expected_active_slot": "B",
+  "expected_active_image_hash": "225d4c180bacd55c65ae83d73136f63f4348d55a08001e7f8b485ce0ccb601fc",
+  "expected_active_version": 17,
+  "expected_manifest_digest": "482e57a37ba860a6d007c5f1d95c6ba610ef44e3852f530ddb3b601ec5ac4f99",
+  "min_allowed_version": 17,
+  "expected_isolation": {
+    "pmp_config_digest": "773150bf2c997b170517543111cc5872fc27458c1f050a67798b9418bceb7e97"
+  },
+  "expected_iopmp": {
+    "iopmp_config_digest": "2a1a7682b5ac74697665ac73c6b8d5f8a4aaa7e773d61e44fc14796dae20a536",
+    "require_enabled": true,
+    "permitted_exposures": [
+      "active_slot"
+    ]
+  }
+}

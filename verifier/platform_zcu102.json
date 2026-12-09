@@ -1,0 +1,14 @@
+{
+  "_comment": "Platform attestation contract for the ZCU102 prototype: where the update-critical regions are, per gate. The verifier decodes each gate's attested configuration against these ranges, so they come from the platform's memory map and never from the report. firmware/tools/check_platform.py fails the build if the linked image disagrees.",
+  "platform": "zcu102-cv32e40s",
+  "cpu_gate": {
+    "protected": {
+      "journal": {"base": "0x0000c000", "size": 4096, "symbol": "journal_region"}
+    }
+  },
+  "io_gate": {
+    "protected": {
+      "active_slot": {"base": "0xc0000000", "size": 4096, "macro": "SLOT_BASE"}
+    }
+  }
+}

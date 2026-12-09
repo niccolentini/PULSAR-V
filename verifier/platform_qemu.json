@@ -1,0 +1,14 @@
+{
+  "_comment": "Platform attestation contract for the QEMU model (firmware/link.ld). See platform_zcu102.json.",
+  "platform": "qemu-virt-rv32",
+  "cpu_gate": {
+    "protected": {
+      "journal": {"base": "0x80400000", "size": 4096, "symbol": "journal_region"}
+    }
+  },
+  "io_gate": {
+    "protected": {
+      "active_slot": {"base": "0x80402000", "size": 4096, "symbol": "slot_region"}
+    }
+  }
+}

@@ -1,0 +1,17 @@
+mw.l 0x10000000 deadbeef 64
+ZynqMP> dcache flush
+ZynqMP> mw.l 0xffa80200 0x0
+ZynqMP> mw.l 0xffa80110 0x80
+ZynqMP> mw.l 0xffa80128 0x10000000
+ZynqMP> mw.l 0xffa8012c 0x0
+ZynqMP> mw.l 0xffa80130 0x100
+ZynqMP> mw.l 0xffa80134 0x0
+ZynqMP> mw.l 0xffa80138 0x80000000
+ZynqMP> mw.l 0xffa8013c 0x0
+ZynqMP> mw.l 0xffa80140 0x100
+ZynqMP> mw.l 0xffa80144 0x0
+ZynqMP> mw.l 0xffa80200 0x1
+ZynqMP> md.l 0xffa8011c 1
+ffa8011c: 00000000                             ....
+ZynqMP> mw.l 0xffa80200 0x0
+ZynqMP> 

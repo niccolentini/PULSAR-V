@@ -1,0 +1,1595 @@
+{
+ "aggregate": {
+  "campaigns": 5,
+  "complete": 5,
+  "verdicts": {
+   "defended": {
+    "runs": 5,
+    "identical_across_runs": true,
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "ACCEPT"
+    },
+    "strict_p4_fails": [],
+    "declared_p4": null,
+    "declared_p4_fails": null
+   },
+   "exposed (no write issued)": {
+    "runs": 5,
+    "identical_across_runs": true,
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe"
+    ],
+    "declared_p4": "ACCEPT",
+    "declared_p4_fails": []
+   },
+   "open": {
+    "runs": 5,
+    "identical_across_runs": true,
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "image.rehash_when_exposed"
+    ]
+   },
+   "toctou": {
+    "runs": 5,
+    "identical_across_runs": true,
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "tidied": {
+    "runs": 5,
+    "identical_across_runs": true,
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": null,
+    "declared_p4_fails": null
+   },
+   "tidied (no write issued)": {
+    "runs": 5,
+    "identical_across_runs": true,
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou"
+    ],
+    "declared_p4": null,
+    "declared_p4_fails": null
+   }
+  },
+  "cost": {
+   "defended": {
+    "pmp_sample_at_commit": {
+     "min": 14491,
+     "max": 14491,
+     "n": 5
+    },
+    "slot_hash_at_commit": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "iopmp_sample_at_attest": {
+     "min": 28601,
+     "max": 28601,
+     "n": 5
+    },
+    "pmp_sample_at_attest": {
+     "min": 14492,
+     "max": 14492,
+     "n": 5
+    },
+    "image_rehash_1024B": {
+     "min": 115880,
+     "max": 115880,
+     "n": 5
+    },
+    "image_rehash_4096B": {
+     "min": 443720,
+     "max": 443720,
+     "n": 5
+    },
+    "image_rehash_16384B": {
+     "min": 1755080,
+     "max": 1755080,
+     "n": 5
+    },
+    "sign_hmac_sha256": {
+     "min": 229598,
+     "max": 229598,
+     "n": 5
+    },
+    "emit_uart": {
+     "min": 7286717,
+     "max": 7286728,
+     "n": 5
+    }
+   },
+   "exposed (no write issued)": {
+    "pmp_sample_at_commit": {
+     "min": 14491,
+     "max": 14491,
+     "n": 5
+    },
+    "slot_hash_at_commit": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "iopmp_sample_at_attest": {
+     "min": 28601,
+     "max": 28601,
+     "n": 5
+    },
+    "pmp_sample_at_attest": {
+     "min": 14492,
+     "max": 14492,
+     "n": 5
+    },
+    "slot_rehash_at_attest": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "image_rehash_1024B": {
+     "min": 115880,
+     "max": 115880,
+     "n": 5
+    },
+    "image_rehash_4096B": {
+     "min": 443720,
+     "max": 443720,
+     "n": 5
+    },
+    "image_rehash_16384B": {
+     "min": 1755080,
+     "max": 1755080,
+     "n": 5
+    },
+    "sign_hmac_sha256": {
+     "min": 237412,
+     "max": 237412,
+     "n": 5
+    },
+    "emit_uart": {
+     "min": 7425592,
+     "max": 7425603,
+     "n": 5
+    }
+   },
+   "open": {
+    "pmp_sample_at_commit": {
+     "min": 14491,
+     "max": 14491,
+     "n": 5
+    },
+    "slot_hash_at_commit": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "iopmp_sample_at_attest": {
+     "min": 28601,
+     "max": 28601,
+     "n": 5
+    },
+    "pmp_sample_at_attest": {
+     "min": 14492,
+     "max": 14492,
+     "n": 5
+    },
+    "slot_rehash_at_attest": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "image_rehash_1024B": {
+     "min": 115880,
+     "max": 115880,
+     "n": 5
+    },
+    "image_rehash_4096B": {
+     "min": 443720,
+     "max": 443720,
+     "n": 5
+    },
+    "image_rehash_16384B": {
+     "min": 1755080,
+     "max": 1755080,
+     "n": 5
+    },
+    "sign_hmac_sha256": {
+     "min": 237412,
+     "max": 237412,
+     "n": 5
+    },
+    "emit_uart": {
+     "min": 7425592,
+     "max": 7425603,
+     "n": 5
+    }
+   },
+   "toctou": {
+    "pmp_sample_at_commit": {
+     "min": 14491,
+     "max": 14491,
+     "n": 5
+    },
+    "slot_hash_at_commit": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "iopmp_sample_at_attest": {
+     "min": 28601,
+     "max": 28601,
+     "n": 5
+    },
+    "pmp_sample_at_attest": {
+     "min": 14492,
+     "max": 14492,
+     "n": 5
+    },
+    "slot_rehash_at_attest": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "image_rehash_1024B": {
+     "min": 115880,
+     "max": 115880,
+     "n": 5
+    },
+    "image_rehash_4096B": {
+     "min": 443720,
+     "max": 443720,
+     "n": 5
+    },
+    "image_rehash_16384B": {
+     "min": 1755080,
+     "max": 1755080,
+     "n": 5
+    },
+    "sign_hmac_sha256": {
+     "min": 237412,
+     "max": 237412,
+     "n": 5
+    },
+    "emit_uart": {
+     "min": 7425592,
+     "max": 7425603,
+     "n": 5
+    }
+   },
+   "tidied": {
+    "pmp_sample_at_commit": {
+     "min": 14491,
+     "max": 14491,
+     "n": 5
+    },
+    "slot_hash_at_commit": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "iopmp_sample_at_attest": {
+     "min": 28601,
+     "max": 28601,
+     "n": 5
+    },
+    "pmp_sample_at_attest": {
+     "min": 14492,
+     "max": 14492,
+     "n": 5
+    },
+    "slot_rehash_at_attest": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "image_rehash_1024B": {
+     "min": 115880,
+     "max": 115880,
+     "n": 5
+    },
+    "image_rehash_4096B": {
+     "min": 443720,
+     "max": 443720,
+     "n": 5
+    },
+    "image_rehash_16384B": {
+     "min": 1755080,
+     "max": 1755080,
+     "n": 5
+    },
+    "sign_hmac_sha256": {
+     "min": 237440,
+     "max": 237440,
+     "n": 5
+    },
+    "emit_uart": {
+     "min": 7427831,
+     "max": 7427842,
+     "n": 5
+    }
+   },
+   "tidied (no write issued)": {
+    "pmp_sample_at_commit": {
+     "min": 14491,
+     "max": 14491,
+     "n": 5
+    },
+    "slot_hash_at_commit": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "iopmp_sample_at_attest": {
+     "min": 28601,
+     "max": 28601,
+     "n": 5
+    },
+    "pmp_sample_at_attest": {
+     "min": 14492,
+     "max": 14492,
+     "n": 5
+    },
+    "slot_rehash_at_attest": {
+     "min": 444514,
+     "max": 444514,
+     "n": 5
+    },
+    "image_rehash_1024B": {
+     "min": 115880,
+     "max": 115880,
+     "n": 5
+    },
+    "image_rehash_4096B": {
+     "min": 443720,
+     "max": 443720,
+     "n": 5
+    },
+    "image_rehash_16384B": {
+     "min": 1755080,
+     "max": 1755080,
+     "n": 5
+    },
+    "sign_hmac_sha256": {
+     "min": 237440,
+     "max": 237440,
+     "n": 5
+    },
+    "emit_uart": {
+     "min": 7427842,
+     "max": 7427842,
+     "n": 5
+    }
+   }
+  },
+  "window": {
+   "defended": {
+    "poll_cycles_per_iteration": {
+     "min": 42.00000300043956,
+     "max": 42.000003004063
+    },
+    "landed_runs": 0
+   },
+   "exposed (no write issued)": {
+    "poll_cycles_per_iteration": {
+     "min": 42.00015956279793,
+     "max": 42.000162413464075
+    },
+    "landed_runs": 0
+   },
+   "open": {
+    "poll_cycles_per_iteration": {
+     "min": 37.970551737506675,
+     "max": 37.98016086983013
+    },
+    "landed_runs": 5,
+    "first_to_last_byte_cycles": {
+     "min": 46,
+     "max": 81,
+     "median": 81,
+     "all": [
+      46,
+      81,
+      81,
+      81,
+      46
+     ]
+    },
+    "ready_to_first_byte_cycles": {
+     "min": 170888316,
+     "max": 171063372,
+     "note": "host U-Boot scripting latency, not a property of the attack"
+    }
+   },
+   "toctou": {
+    "poll_cycles_per_iteration": {
+     "min": 37.973536410425204,
+     "max": 37.977475653306406
+    },
+    "landed_runs": 5,
+    "first_to_last_byte_cycles": {
+     "min": 46,
+     "max": 81,
+     "median": 81,
+     "all": [
+      46,
+      81,
+      81,
+      81,
+      46
+     ]
+    },
+    "ready_to_first_byte_cycles": {
+     "min": 170751648,
+     "max": 171102936,
+     "note": "host U-Boot scripting latency, not a property of the attack"
+    }
+   },
+   "tidied": {
+    "poll_cycles_per_iteration": {
+     "min": 37.975357797140475,
+     "max": 37.9791313137444
+    },
+    "landed_runs": 5,
+    "first_to_last_byte_cycles": {
+     "min": 46,
+     "max": 81,
+     "median": 81,
+     "all": [
+      81,
+      46,
+      46,
+      81,
+      81
+     ]
+    },
+    "ready_to_first_byte_cycles": {
+     "min": 170834556,
+     "max": 171105540,
+     "note": "host U-Boot scripting latency, not a property of the attack"
+    }
+   },
+   "tidied (no write issued)": {
+    "poll_cycles_per_iteration": {
+     "min": 42.00016176485456,
+     "max": 42.00016346546792
+    },
+    "landed_runs": 0
+   }
+  }
+ },
+ "per_campaign": [
+  {
+   "d": {
+    "label": "defended",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 229598,
+      "emit_uart": 7286717
+     },
+     "poll_iterations": 5327243,
+     "poll_cycles": 223744222,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "ACCEPT"
+    },
+    "strict_p4_fails": []
+   },
+   "x": {
+    "label": "exposed (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425592
+     },
+     "poll_iterations": 100274,
+     "poll_cycles": 4211524,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe"
+    ],
+    "declared_p4": "ACCEPT",
+    "declared_p4_fails": []
+   },
+   "o": {
+    "label": "open",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425592
+     },
+     "poll_iterations": 5893316,
+     "poll_cycles": 223813798,
+     "first_changed": true,
+     "first_at": 170932248,
+     "last_changed": true,
+     "last_at": 170932294
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "image.rehash_when_exposed"
+    ]
+   },
+   "t": {
+    "label": "toctou",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 5893985,
+     "poll_cycles": 223815454,
+     "first_changed": true,
+     "first_at": 170874918,
+     "last_changed": true,
+     "last_at": 170874964
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "r": {
+    "label": "tidied",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 5897189,
+     "poll_cycles": 223951120,
+     "first_changed": true,
+     "first_at": 171013014,
+     "last_changed": true,
+     "last_at": 171013095
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "y": {
+    "label": "tidied (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 98728,
+     "poll_cycles": 4146592,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou"
+    ]
+   }
+  },
+  {
+   "d": {
+    "label": "defended",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 229598,
+      "emit_uart": 7286728
+     },
+     "poll_iterations": 5326418,
+     "poll_cycles": 223709572,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "ACCEPT"
+    },
+    "strict_p4_fails": []
+   },
+   "x": {
+    "label": "exposed (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 100037,
+     "poll_cycles": 4201570,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe"
+    ],
+    "declared_p4": "ACCEPT",
+    "declared_p4_fails": []
+   },
+   "o": {
+    "label": "open",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 5893735,
+     "poll_cycles": 223821223,
+     "first_changed": true,
+     "first_at": 170916960,
+     "last_changed": true,
+     "last_at": 170917041
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "image.rehash_when_exposed"
+    ]
+   },
+   "t": {
+    "label": "toctou",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 5888218,
+     "poll_cycles": 223610062,
+     "first_changed": true,
+     "first_at": 170751648,
+     "last_changed": true,
+     "last_at": 170751729
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "r": {
+    "label": "tidied",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 5895121,
+     "poll_cycles": 223880846,
+     "first_changed": true,
+     "first_at": 170979750,
+     "last_changed": true,
+     "last_at": 170979796
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "y": {
+    "label": "tidied (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 98696,
+     "poll_cycles": 4145248,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou"
+    ]
+   }
+  },
+  {
+   "d": {
+    "label": "defended",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 229598,
+      "emit_uart": 7286728
+     },
+     "poll_iterations": 5326120,
+     "poll_cycles": 223697056,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "ACCEPT"
+    },
+    "strict_p4_fails": []
+   },
+   "x": {
+    "label": "exposed (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 98734,
+     "poll_cycles": 4146844,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe"
+    ],
+    "declared_p4": "ACCEPT",
+    "declared_p4_fails": []
+   },
+   "o": {
+    "label": "open",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 5896409,
+     "poll_cycles": 223889903,
+     "first_changed": true,
+     "first_at": 170888316,
+     "last_changed": true,
+     "last_at": 170888397
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "image.rehash_when_exposed"
+    ]
+   },
+   "t": {
+    "label": "toctou",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 5891043,
+     "poll_cycles": 223723759,
+     "first_changed": true,
+     "first_at": 170854296,
+     "last_changed": true,
+     "last_at": 170854377
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "r": {
+    "label": "tidied",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427831
+     },
+     "poll_iterations": 5891397,
+     "poll_cycles": 223727909,
+     "first_changed": true,
+     "first_at": 170834556,
+     "last_changed": true,
+     "last_at": 170834602
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "y": {
+    "label": "tidied (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 98909,
+     "poll_cycles": 4154194,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou"
+    ]
+   }
+  },
+  {
+   "d": {
+    "label": "defended",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 229598,
+      "emit_uart": 7286717
+     },
+     "poll_iterations": 5332552,
+     "poll_cycles": 223967200,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "ACCEPT"
+    },
+    "strict_p4_fails": []
+   },
+   "x": {
+    "label": "exposed (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 98767,
+     "poll_cycles": 4148230,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe"
+    ],
+    "declared_p4": "ACCEPT",
+    "declared_p4_fails": []
+   },
+   "o": {
+    "label": "open",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 5892093,
+     "poll_cycles": 223782640,
+     "first_changed": true,
+     "first_at": 170946150,
+     "last_changed": true,
+     "last_at": 170946231
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "image.rehash_when_exposed"
+    ]
+   },
+   "t": {
+    "label": "toctou",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 5899261,
+     "poll_cycles": 224039041,
+     "first_changed": true,
+     "first_at": 171102936,
+     "last_changed": true,
+     "last_at": 171103017
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "r": {
+    "label": "tidied",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 5896062,
+     "poll_cycles": 223914784,
+     "first_changed": true,
+     "first_at": 171001212,
+     "last_changed": true,
+     "last_at": 171001293
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "y": {
+    "label": "tidied (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 98768,
+     "poll_cycles": 4148272,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou"
+    ]
+   }
+  },
+  {
+   "d": {
+    "label": "defended",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 229598,
+      "emit_uart": 7286717
+     },
+     "poll_iterations": 5330991,
+     "poll_cycles": 223901638,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "ACCEPT"
+    },
+    "strict_p4_fails": []
+   },
+   "x": {
+    "label": "exposed (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 98514,
+     "poll_cycles": 4137604,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe"
+    ],
+    "declared_p4": "ACCEPT",
+    "declared_p4_fails": []
+   },
+   "o": {
+    "label": "open",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425603
+     },
+     "poll_iterations": 5898198,
+     "poll_cycles": 223995962,
+     "first_changed": true,
+     "first_at": 171063372,
+     "last_changed": true,
+     "last_at": 171063418
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "image.rehash_when_exposed"
+    ]
+   },
+   "t": {
+    "label": "toctou",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237412,
+      "emit_uart": 7425592
+     },
+     "poll_iterations": 5893878,
+     "poll_cycles": 223821087,
+     "first_changed": true,
+     "first_at": 170903142,
+     "last_changed": true,
+     "last_at": 170903188
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ],
+    "declared_p4": "REJECT",
+    "declared_p4_fails": [
+     "iopmp.dma_safe",
+     "iopmp.no_toctou",
+     "iopmp.immutable",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "r": {
+    "label": "tidied",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 5898263,
+     "poll_cycles": 224010905,
+     "first_changed": true,
+     "first_at": 171105540,
+     "last_changed": true,
+     "last_at": 171105621
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou",
+     "image.rehash_when_exposed"
+    ]
+   },
+   "y": {
+    "label": "tidied (no write issued)",
+    "console": {
+     "cost": {
+      "pmp_sample_at_commit": 14491,
+      "slot_hash_at_commit": 444514,
+      "iopmp_sample_at_attest": 28601,
+      "pmp_sample_at_attest": 14492,
+      "slot_rehash_at_attest": 444514,
+      "image_rehash_1024B": 115880,
+      "image_rehash_4096B": 443720,
+      "image_rehash_16384B": 1755080,
+      "sign_hmac_sha256": 237440,
+      "emit_uart": 7427842
+     },
+     "poll_iterations": 97880,
+     "poll_cycles": 4110976,
+     "first_changed": false,
+     "first_at": null,
+     "last_changed": false,
+     "last_at": null
+    },
+    "strict": {
+     "P0": "ACCEPT",
+     "P1": "ACCEPT",
+     "P2": "ACCEPT",
+     "P3": "ACCEPT",
+     "P4": "REJECT"
+    },
+    "strict_p4_fails": [
+     "iopmp.no_toctou"
+    ]
+   }
+  }
+ ]
+}

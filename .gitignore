@@ -1,0 +1,53 @@
+# firmware build artifacts
+firmware/*.o
+firmware/*.elf
+firmware/*.bin
+firmware/*.mem
+
+# python
+__pycache__/
+*.pyc
+
+# ghdl analysis and elaborated testbench binaries
+hw/*.cf
+hw/*.o
+hw/work/
+hw/tb_iopu
+hw/tb_iopu_guard
+hw/tb_obi_bridge
+hw/tb_obi_decoder
+hw/tb_dma_attack
+hw/tb_bram_init
+hw/tb_attest_enforce
+hw/tb_ps_attacker
+hw/tb_reset_window
+hw/tb_ctrl_lock_hole
+hw/tb_commit_latch
+
+# Vivado projects, reports and bitstreams (regenerate: make -C hw impl)
+hw/*_proj/
+hw/*.bit
+hw/*.rpt
+hw/*.jou
+hw/*.log
+hw/*.vds
+hw/*.pb
+hw/.Xil/
+hw/.gen/
+hw/.srcs/
+vivado*.jou
+vivado*.log
+.Xil/
+
+# cloned soft-core dependency (see README: Dependencies)
+/cv32e40s
+
+# runtime output: device reports and enrolled references
+spec/device_report.json
+spec/reference_device.json
+spec/golden.json
+spec/weak.json
+spec/reference_golden.json
+spec/toctou.json
+spec/dmaopen.json
+spec/iotoctou.json

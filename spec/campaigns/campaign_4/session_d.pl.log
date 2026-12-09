@@ -1,0 +1,87 @@
+d
+nonce? (32 hex chars, or RET for default): fb25bcffb4fa8c3edf8403540e37da4a
+[cost] pmp_sample_at_commit=14491 cycles
+[cost] slot_hash_at_commit=444514 cycles
+[external-attack] READY slot[0]=5a -- issue the PS write now, then send any key
+[dma-attack] external_master=PS (landed=0, slot[0] 5a->5a)
+[window] poll_iterations=5332552 poll_cycles=223967200
+[window] first_byte_changed=0 last_byte_changed=0
+[cost] iopmp_sample_at_attest=28601 cycles
+[cost] pmp_sample_at_attest=14492 cycles
+[image] re-hash skipped: the samples show the external master denied, unchanged, locked and reset-free across the window
+[image] recorded_at_commit=225d4c180bacd55c65ae83d73136f63f4348d55a08001e7f8b485ce0ccb601fc
+[image] recomputed_at_attest=
+[image] slot_corrupted_since_commit=n/a (re-hash not required)
+[reset] count_at_commit=1 count_at_attest=1
+[cost] image_rehash_1024B=115880 cycles
+[cost] image_rehash_4096B=443720 cycles
+[cost] image_rehash_16384B=1755080 cycles
+[cost] sign_hmac_sha256=229598 cycles
+-----BEGIN PULSAR-V REPORT-----
+{
+  "profile": "PULSAR-V-v3-decodable-isolation-state",
+  "device_id": "urn:pulsarv:dev:0001",
+  "nonce": "fb25bcffb4fa8c3edf8403540e37da4a",
+  "boot_epoch": 42,
+  "boot": {
+    "boot_rom_id": "rom-v1",
+    "bootloader_hash": "57d59f5c378cbc87881e13c426352747715c9f6830a3acf06499e5b8b022b26d",
+    "attestation_code_hash": "1512ed168d255b960539f9ad044b666c919a1387e6536504ce0d864772d7c1e8",
+    "secure_boot_result": "SUCCESS"
+  },
+  "firmware": {
+    "active_slot": "B",
+    "active_image_hash": "225d4c180bacd55c65ae83d73136f63f4348d55a08001e7f8b485ce0ccb601fc",
+    "image_rehash_required": false,
+    "active_image_hash_recomputed": "",
+    "active_version": 17,
+    "previous_slot": "A",
+    "previous_image_hash": "3fe939ec82a66eee7b156a9ef9c0c761f8ab9e4ece586480687207ea746b5f12",
+    "previous_version": 16
+  },
+  "lifecycle": {
+    "transaction_id": "66739aabffc2e99c94fd34bc71d405e8409b40a9336dba4a19a9dc85ee1730e8",
+    "manifest_digest": "482e57a37ba860a6d007c5f1d95c6ba610ef44e3852f530ddb3b601ec5ac4f99",
+    "update_state": "COMMITTED",
+    "confirmation_status": "CONFIRMED",
+    "boot_attempt_counter": 1,
+    "journal_sequence_number": 42,
+    "journal_digest": "13ca26c497b0fafe5c2b3566764f522d718163b1a98711ee601b8d4f6b39f408",
+    "failure_code": "NONE"
+  },
+  "rollback": {
+    "rollback_counter_before": 16,
+    "rollback_counter_after": 17,
+    "min_allowed_version": 17,
+    "rollback_policy": "NO_NORMAL_BOOT_BELOW_COUNTER"
+  },
+  "isolation": {
+    "pmp_present": true,
+    "epmp_present": true,
+    "pmp_config_raw": "00000099,00000000,00000000,00000000,000031ff,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000",
+    "pmp_config_digest": "773150bf2c997b170517543111cc5872fc27458c1f050a67798b9418bceb7e97",
+    "pmp_config_raw_at_commit": "00000099,00000000,00000000,00000000,000031ff,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000",
+    "pmp_config_digest_at_commit": "773150bf2c997b170517543111cc5872fc27458c1f050a67798b9418bceb7e97",
+    "pmp_critical_locked": true,
+    "journal_region_status": "BOOTLOADER_ONLY_WRITE"
+  },
+  "iopmp": {
+    "present": true,
+    "enabled": true,
+    "iopmp_config_raw": "00000003,00000004,c0000000,00000fff,00000001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000",
+    "iopmp_config_digest": "07b2826120cba177d33936787bb9eaa41c33e184ea9c8b10c97262e51c3afad7",
+    "iopmp_config_raw_at_commit": "00000003,00000004,c0000000,00000fff,00000001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000",
+    "iopmp_config_digest_at_commit": "07b2826120cba177d33936787bb9eaa41c33e184ea9c8b10c97262e51c3afad7",
+    "active_slot_dma_writable_after_commit": false,
+    "reset_count_at_commit": 1,
+    "reset_count": 1
+  },
+  "recovery": {
+    "recovery_mode": false,
+    "degraded_mode": false,
+    "fallback_slot_allowed": false
+  },
+  "signature": "704cabd9eff2f9184dbe10275b55ea7452402433cd9eb0c8aa0bcc4985913cf8"
+}
+-----END PULSAR-V REPORT-----
+[cost] emit_uart=7286717 cycles
